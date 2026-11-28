@@ -1,0 +1,362 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+type Work = {
+  title: string;
+  date: string;
+  youtubeId?: string;
+  niconicoUrl?: string;
+  url?: string;
+  cover?: string;
+};
+
+const works: Work[] = [
+  {
+    title: 'GROOVING',
+    date: '2026-11-18',
+    url: 'https://soundcloud.com/wcodbelenckd/grooving',
+    cover:
+      'https://i1.sndcdn.com/artworks-GjkatJNsqDjfAspb-U512Gg-t500x500.png',
+  },
+  {
+    title: 'ウィッチメイカー',
+    date: '2026-05-02',
+    youtubeId: '2YplahZgRH8',
+    niconicoUrl: 'https://www.nicovideo.jp/watch/sm46211705',
+  },
+  {
+    title: 'HiTECH-minute',
+    date: '2026-04-10',
+    url: 'https://soundcloud.com/wcodbelenckd/hitech-minute',
+    cover:
+      'https://i1.sndcdn.com/artworks-aOQLZwWIsSaEFx5y-PXeBfw-t500x500.png',
+  },
+  {
+    title: 'お兄ちゃんどいて！Lolicore殺せない！',
+    date: '2026-04-06',
+    url: 'https://soundcloud.com/wcodbelenckd/lolicore',
+    cover:
+      'https://i1.sndcdn.com/artworks-LSHs11bWAzGRGU0t-DjIlRQ-t500x500.png',
+  },
+  {
+    title: 'VOICE',
+    date: '2026-01-11',
+    youtubeId: 'HGSbHSzuV9A',
+    niconicoUrl: 'https://www.nicovideo.jp/watch/sm45826465',
+  },
+  {
+    title: 'Avoidance',
+    date: '2025-12-31',
+    url: 'https://soundcloud.com/wcodbelenckd/avoidance',
+    cover:
+      'https://i1.sndcdn.com/artworks-Gbo6TL5EzHXpQFoD-xWii0w-t500x500.png',
+  },
+  {
+    title: 'クリボッチ確変hardcoreスペシャル',
+    date: '2025-12-11',
+    url: 'https://soundcloud.com/wcodbelenckd/hardcore',
+    cover:
+      'https://i1.sndcdn.com/artworks-0zeDXLpynyI4khdG-K4CzTg-t500x500.png',
+  },
+  {
+    title: '1deos=Syncracy',
+    date: '2025-10-29',
+    url: 'https://soundcloud.com/wcodbelenckd/1deos-syncracy',
+    cover:
+      'https://i1.sndcdn.com/artworks-y0VpiS1M47rfYw87-Wemgrg-t500x500.png',
+  },
+  {
+    title: 'F-T Beat!!',
+    date: '2025-10-11',
+    url: 'https://soundcloud.com/wcodbelenckd/f-t-beat',
+    cover:
+      'https://i1.sndcdn.com/artworks-VfHAzq9AEmEye6c1-zR0rgg-t500x500.png',
+  },
+  {
+    title: 'サイバーデリュージョン',
+    date: '2025-08-24', // 元のコードに記載されていた日付
+    youtubeId: 'wnyTMJXtZOo',
+    niconicoUrl: 'https://www.nicovideo.jp/watch/sm45330257',
+  },
+  {
+    title: 'MEGALOVANIA(KINGYO Remix)',
+    date: '2025-06-29',
+    url: 'https://soundcloud.com/wcodbelenckd/megalovaniakingyo-remix',
+    cover:
+      'https://i1.sndcdn.com/artworks-r0beU4NSSITlYnXg-OoSuIw-t500x500.png',
+  },
+];
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <BaseHead title="WORKS | きんぎょ" description="きんぎょの楽曲一覧" />
+  </head>
+  <body>
+    <Header />
+
+    <main class="works-page">
+      <h1>CONTENTS</h1>
+      <p class="intro">これまでに制作したもの</p>
+
+    <ul class="works-grid">
+        {works.map((work, index) => {
+            const dialogId = `work-dialog-${index}`;
+            const cover = work.youtubeId
+            ? `https://i.ytimg.com/vi/${work.youtubeId}/mqdefault.jpg`
+            : work.cover;
+
+        return (
+            <li>
+                <button
+                    type="button"
+                    class="work-card"
+                    data-open-dialog={dialogId}
+                    aria-haspopup="dialog"
+                    aria-controls={dialogId}
+                >  
+                    {cover && <img src={cover} alt="" width="320" height="180" />}
+                    <span class="work-info">
+                        {work.date && (
+                          <time datetime={work.date}>
+                            {work.date.replaceAll('-', '.')}
+                          </time>
+                        )}
+                        <span class="work-title">{work.title}</span>
+                    </span>
+                </button>
+
+                <dialog
+                    id={dialogId}
+                    class="work-dialog"
+                    aria-labelledby={`${dialogId}-title`}
+                >
+
+                    <div class="platform-links">
+                        {work.youtubeId && (
+                            <a href={`https://www.youtube.com/watch?v=${work.youtubeId}`}>
+                                YouTubeで聴く
+                            </a>
+                    )}
+
+                    {work.niconicoUrl && (
+                        <a href={work.niconicoUrl}>ニコニコ動画で聴く</a>
+                    )}
+
+                    {work.url && (
+                        <a href={work.url}>SoundCloudで聴く</a>
+                    )}
+                </div>
+
+            </dialog>
+            </li>
+        );
+    })}
+    </ul>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+  const cards = document.querySelectorAll('button[data-open-dialog]');
+
+  for (const card of cards) {
+    card.addEventListener('click', () => {
+      const id = card.getAttribute('data-open-dialog');
+      if (!id) return;
+
+      const dialog = document.getElementById(id);
+      if (dialog instanceof HTMLDialogElement) {
+        dialog.showModal();
+      }
+    });
+  }
+
+  document.querySelectorAll<HTMLDialogElement>('.work-dialog').forEach((dialog) => {
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+
+    const rect = dialog.getBoundingClientRect();
+    const clickedOutside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+
+    if (clickedOutside) {
+      dialog.close();
+    }
+  });
+  });
+  });
+</script>
+
+<style>
+  .works-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: clamp(48px, 6vw, 96px) 5vw 80px;
+    background: transparent;
+    color: #f5f5f5;
+  }
+
+  .works-page h1 {
+    margin: 0;
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 1;
+  }
+
+  .intro {
+    margin: 24px 0 0;
+  }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 48px clamp(16px, 2vw, 36px);
+    margin: clamp(48px, 7vw, 100px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .work-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  .work-info {
+    padding: 18px 4px 0;
+  }
+
+  .work-info time {
+    color: #d2d2d2;
+    font-size: 13px;
+  }
+
+  .work-info h2 {
+    margin: 8px 0 0;
+    font-size: clamp(18px, 1.6vw, 26px);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .work-card:hover h2,
+  .work-card:focus-visible h2 {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1100px) {
+    .works-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 700px) {
+    .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* 画像から曲名まで、カード全体を押せるようにする */
+button.work-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.work-info,
+.work-title {
+  display: block;
+}
+
+.work-title {
+  margin-top: 8px;
+  font-size: clamp(18px, 1.6vw, 26px);
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.work-card:hover .work-title,
+.work-card:focus-visible .work-title {
+  text-decoration: underline;
+}
+
+/* 画面中央の選択ウィンドウ */
+.work-dialog {
+  box-sizing: border-box;
+  width: min(400px, 90vw);
+  margin: auto;
+  padding: 28px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: white;
+  color: #171717;
+}
+
+.work-dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.work-dialog h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.work-dialog p {
+  margin: 8px 0 20px;
+}
+
+.platform-links {
+  display: grid;
+  gap: 10px;
+}
+
+.platform-links a {
+  padding: 12px 16px;
+  border: 1px solid #222;
+  border-radius: 6px;
+  color: #171717;
+  text-align: center;
+  text-decoration: none;
+}
+
+.platform-links a:hover,
+.platform-links a:focus-visible {
+  background: #171717;
+  color: white;
+}
+
+.close-dialog {
+  display: block;
+  margin: 20px auto 0;
+  padding: 4px 12px;
+  border: 0;
+  background: transparent;
+  color: #444;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+</style>

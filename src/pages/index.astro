@@ -13,47 +13,97 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
+			<h1><br>KINGYO</h1>
+			<div class="logo-hero">
+   	 			<img src="/logo.jpg" alt="KINGYO" />
+  			</div>
+  			<p>日本の片田舎にいる弱小DTMer<br>曲を作ったり絵を描いたりしている<br>留年と戦っている</p>
+
+  			<h2>SNS</h2>
+				<ul class="sns-links">
 				<li>
-					Edit this page in <code>src/pages/index.astro</code>
+					<a class="youtube" href="https://www.youtube.com/@k1ngy0-sss" title="YouTube">
+					<img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/youtube.svg" alt="YouTube" />
+					</a>
 				</li>
 				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
+					<a class="niconico" href="https://www.nicovideo.jp/user/123001379" title="ニコニコ動画">
+					<img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/niconico.svg" alt="ニコニコ動画" />
+					</a>
 				</li>
 				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
+					<a class="soundcloud" href="https://soundcloud.com/wcodbelenckd?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" title="SoundCloud">
+					<img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/soundcloud.svg" alt="SoundCloud" />
+					</a>
 				</li>
 				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
+					<a class="x" href="https://x.com/K1ngy0_grassss?s=20" title="X">
+					<img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/x.svg" alt="X" />
+					</a>
 				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+				</ul>
+
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+.sns-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+.sns-links a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.sns-links .youtube    { background-color: #ff0000; }
+.sns-links .niconico   { background-color: #252525; }
+.sns-links .soundcloud { background-color: #d94c00; }
+.sns-links .x          { background-color: #000; }
+
+.sns-links img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  filter: brightness(0) invert(1);
+}
+
+.sns-links a:hover {
+  opacity: 0.8;
+}
+
+.sns-links a:focus-visible {
+  outline: 2px solid #2457b8;
+  outline-offset: 3px;
+}
+
+  main {
+  padding-top: 0;
+  text-align: center;
+}
+
+.logo-hero {
+  min-height: calc(100svh - 0.12empx);
+  display: grid;
+  place-items: center;
+}
+
+.logo-hero img {
+  display: block;
+  width: min(76vw, 540px);
+  height: auto;
+  max-height: 65svh;
+  object-fit: contain;
+}
+</style>
